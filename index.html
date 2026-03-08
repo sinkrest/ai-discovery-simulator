@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Product Discovery Simulator</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+
+<div class="app">
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">◎</span>
+        <span class="logo-text">Discovery Simulator</span>
+      </div>
+      <div class="phase-track" id="phase-track">
+        <div class="phase-dot active" data-phase="1"></div>
+        <div class="phase-line"></div>
+        <div class="phase-dot" data-phase="2"></div>
+        <div class="phase-line"></div>
+        <div class="phase-dot" data-phase="3"></div>
+        <div class="phase-line"></div>
+        <div class="phase-dot" data-phase="4"></div>
+      </div>
+      <a href="https://romanmartins.com" target="_blank" class="byline">by Roman Martins</a>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Phase 1: Problem input -->
+    <section id="phase-1" class="phase">
+      <div class="phase-header">
+        <span class="phase-label">Phase 1 of 4</span>
+        <h1 class="phase-title">What product idea do you want to validate?</h1>
+        <p class="phase-sub">Describe the problem space or product concept. Be honest — good discovery works better with rough ideas than polished ones.</p>
+      </div>
+      <div class="card">
+        <label class="field-label" for="problem-input">Product idea or problem space</label>
+        <p class="field-hint">e.g. "An AI tool that helps freelancers manage invoicing and track cash flow" or "A platform for remote engineering teams to run async standups"</p>
+        <textarea id="problem-input" class="textarea" rows="5" placeholder="Describe your product idea..."></textarea>
+        <div class="btn-row">
+          <button id="problem-submit" class="btn btn-primary">Generate User Personas →</button>
+        </div>
+        <p id="problem-error" class="error-msg hidden">Please describe your product idea (at least 20 characters).</p>
+      </div>
+    </section>
+
+    <!-- Phase 2: Personas -->
+    <section id="phase-2" class="phase hidden">
+      <div class="phase-header">
+        <span class="phase-label">Phase 2 of 4</span>
+        <h2 class="phase-title">Meet your users</h2>
+        <p class="phase-sub">Three people who might use your product. Read their profiles — you're about to interview them.</p>
+      </div>
+      <div id="persona-grid" class="persona-grid"></div>
+      <div class="btn-row" style="margin-top:24px;">
+        <button id="start-interviews" class="btn btn-primary">Start Interviews →</button>
+      </div>
+    </section>
+
+    <!-- Phase 3: Interviews -->
+    <section id="phase-3" class="phase hidden">
+      <div class="phase-header">
+        <span class="phase-label" id="interview-phase-label">Phase 3 of 4 · Interview 1 of 3</span>
+        <h2 class="phase-title" id="interview-title">Discovery Interview</h2>
+        <p class="phase-sub" id="interview-sub">Listen to what this person volunteers. Then ask one follow-up question.</p>
+      </div>
+
+      <!-- Active persona card -->
+      <div id="active-persona-card" class="active-persona-card card"></div>
+
+      <!-- Interview thread -->
+      <div id="interview-thread" class="interview-thread"></div>
+
+      <!-- Follow-up input -->
+      <div id="followup-section" class="card followup-card hidden">
+        <label class="field-label">Ask a follow-up question</label>
+        <p class="field-hint">You get one question per persona — make it count.</p>
+        <textarea id="followup-input" class="textarea" rows="2" placeholder="e.g. How are you currently solving this problem?"></textarea>
+        <div class="btn-row">
+          <button id="followup-submit" class="btn btn-primary">Ask →</button>
+        </div>
+      </div>
+
+      <!-- Next persona -->
+      <div id="next-section" class="hidden" style="text-align:center;padding:24px 0;">
+        <button id="next-persona" class="btn btn-primary" style="min-width:200px;"></button>
+      </div>
+    </section>
+
+    <!-- Phase 4: Opportunity Brief -->
+    <section id="phase-4" class="phase hidden">
+      <div class="phase-header">
+        <span class="phase-label">Phase 4 of 4</span>
+        <h2 class="phase-title">Opportunity Brief</h2>
+        <p class="phase-sub">Synthesised from all three discovery interviews.</p>
+      </div>
+      <div class="output-header">
+        <span></span>
+        <button id="copy-btn" class="btn btn-ghost">Copy</button>
+      </div>
+      <div id="brief-content" class="output-content card"></div>
+      <div class="output-footer">
+        <button id="restart-btn" class="btn btn-ghost">Start over</button>
+        <a href="https://ai-discovery-simulator.vercel.app" target="_blank" class="btn btn-ghost">Open full tool ↗</a>
+      </div>
+    </section>
+
+    <!-- Loading -->
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <span id="loading-text">Generating personas...</span>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    Built with <a href="https://claude.ai" target="_blank">Claude</a> ·
+    <a href="https://github.com/sinkrest/ai-discovery-simulator" target="_blank">GitHub</a> ·
+    <a href="https://romanmartins.com" target="_blank">romanmartins.com</a>
+  </footer>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
